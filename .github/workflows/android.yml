@@ -5,7 +5,6 @@ on:
     branches: [ "main", "develop" ]
     paths:
       - "AstraCam-source.zip"
-      - ".github/workflows/android.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,30 +20,6 @@ jobs:
         run: test -f AstraCam-source.zip
       - name: Extract source
         run: unzip -q AstraCam-source.zip -d .
-      - name: Apply Kotlin and CameraX compatibility fixes
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          gradle_file = Path("AstraCam/app/build.gradle.kts")
-          gradle_content = gradle_file.read_text()
-          old = '    kotlinOptions {\n        jvmTarget = "17"\n    }\n'
-          if old not in gradle_content:
-              raise SystemExit("Expected legacy kotlinOptions block was not found")
-          gradle_content = gradle_content.replace(old, "")
-          gradle_content += '\nkotlin {\n    compilerOptions {\n        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)\n    }\n}\n'
-          gradle_file.write_text(gradle_content)
-
-          main_file = Path("AstraCam/app/src/main/java/com/ruann/astracam/MainActivity.kt")
-          main_content = main_file.read_text()
-          anchor = "import androidx.camera.core.CameraSelector\n"
-          if anchor not in main_content:
-              raise SystemExit("CameraSelector import anchor was not found")
-          main_content = main_content.replace(anchor, anchor + "import androidx.camera.core.MirrorMode\n", 1)
-          main_content = main_content.replace("VideoCapture.MIRROR_MODE_ON_FRONT_ONLY", "MirrorMode.MIRROR_MODE_ON_FRONT_ONLY")
-          if "VideoCapture.MIRROR_MODE_ON_FRONT_ONLY" in main_content:
-              raise SystemExit("Legacy CameraX mirror constant remains")
-          main_file.write_text(main_content)
-          PY
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:

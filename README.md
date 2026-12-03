@@ -2,14 +2,14 @@
 
 Camera app experiment for Android, focused on the POCO X8 Pro.
 
-## Add the source archive
+## Build the current version
 
-Upload `AstraCam-source.zip` to the **root** of this repository using GitHub's **Add file → Upload files**. The archive is available in the ChatGPT conversation as `AstraCam-source.zip`. Keep that exact filename. Once the archive is committed, GitHub Actions will extract the project, run unit tests, build the debug APK, and publish the artifact as `astracam-debug-apk`.
+The repository's GitHub Actions workflow watches the root file `AstraCam-source.zip`. Replace that file with the latest source archive from the project conversation and commit it. The workflow extracts the Android Studio project, runs unit tests, assembles the debug APK, and publishes it as the `astracam-debug-apk` artifact.
 
-## Current state
+Open the **Actions** tab and download the artifact after the workflow finishes successfully.
 
-This is an experimental 0.1.0 development build, not a finished replacement for Xiaomi Camera. Features are limited to what the Android CameraX/Camera2 APIs and the device firmware expose. Dolby Vision/HDR10+, RAW/DNG capture, real Live Photo, portrait depth processing, real-time LUT preview/video, and guaranteed 50 MP mode are not implemented or guaranteed.
+## Capability notes
 
-## Local build
+AstraCam only offers HDR, Dolby Vision, Ultra HDR, RAW/DNG, frame rates and manual controls when the CameraX/Camera2 APIs report support for the selected camera and encoder. A feature on the phone's stock camera or display does not guarantee third-party app access. LUTs and color looks in 0.2.0 are applied to JPEG photos after capture; they are not yet rendered in live preview or video.
 
-Extract `AstraCam-source.zip`, open the `AstraCam` folder in Android Studio, or run `gradle --no-daemon clean testDebugUnitTest assembleDebug` with JDK 17, Android SDK Platform 36, Build Tools 36.0.0, and Gradle 8.13.
+This remains an experimental development build. Test each lens and recording profile on the target phone before relying on it.
